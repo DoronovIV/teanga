@@ -17,4 +17,8 @@ export class WordAPI {
 
         return this._httpClient.get<WordModel>(`${this._apiUrl}/${wordId}`);
     }
+
+    public create$(word: WordModel): Observable<WordModel> {
+        return this._httpClient.post<WordModel>(this._apiUrl, word);
+    }
 }
