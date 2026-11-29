@@ -12,30 +12,30 @@ export const sentenceMock: {
 } = {
     insertFull: {
         word_id,
-        value: '__This is a sentence.',
+        form: '__This is a sentence.',
         is_valid: false,
         wasted: false,
     },
     insertNull: {
         word_id,
-        value: '__This is a sentence with null fields.',
+        form: '__This is a sentence with null fields.',
         is_valid: false,
         wasted: false,
     },
     insertPartial: {
         word_id,
-        value: '__This is a sentence with missing optional fields.',
+        form: '__This is a sentence with missing optional fields.',
         // is_valid: null,
     },
     insertDuplicate: {
         word_id,
-        value: '__This is a sentence.',
+        form: '__This is a sentence.',
         is_valid: false,
         wasted: false,
     },
     update: {
         word_id,
-        value: '__This is an updated sentence.',
+        form: '__This is an updated sentence.',
         is_valid: false,
         wasted: false,
     },

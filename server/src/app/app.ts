@@ -3,6 +3,7 @@ import Fastify from 'fastify';
 import { config } from './config.js';
 import { handleError } from './errors/handle-error.js';
 import { routes as languageRoutes } from './routes/language.js';
+import { routes as sentenceRoutes } from './routes/sentence.js';
 import { routes as wordRoutes } from './routes/word.js';
 import { closeAll } from './service/db.js';
 import './service/setup.js';
@@ -25,6 +26,7 @@ export const fastify = Fastify({
 
 fastify.register(languageRoutes, { prefix: '/api/v1/languages' });
 fastify.register(wordRoutes, { prefix: '/api/v1/words' });
+fastify.register(sentenceRoutes, { prefix: '/api/v1/sentences' });
 
 fastify.addHook('onClose', async () => {
     closeAll();
