@@ -47,7 +47,7 @@ export const schema = {
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 word_id INTEGER NOT NULL,
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                value TEXT UNIQUE NOT NULL,
+                form TEXT UNIQUE NOT NULL,
                 is_valid INTEGER DEFAULT 0,
                 wasted INTEGER DEFAULT 0,
                 FOREIGN KEY (word_id) REFERENCES words (id)

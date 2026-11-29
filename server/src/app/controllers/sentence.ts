@@ -4,9 +4,9 @@ import { Sentence } from '../types/sentence.js';
 
 export async function getAllSentences(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const params: any = request.params;
-    const { sentenceId } = params;
+    const { wordId } = params;
 
-    reply.send(getAllByWordId(sentenceId));
+    reply.send(getAllByWordId(wordId));
 }
 
 export async function getSentenceById(request: FastifyRequest, reply: FastifyReply): Promise<void> {

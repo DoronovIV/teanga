@@ -51,14 +51,14 @@ const testWord: Word = {
 
 const testSentence: Sentence = {
     word_id: 1,
-    value: '##Test sentence.',
+    form: '##Test sentence.',
     is_valid: true,
     wasted: false,
 };
 
 const testSentence1: Sentence = {
     word_id: 1,
-    value: '##Test sentence one.',
+    form: '##Test sentence one.',
     is_valid: true,
     wasted: false,
 };

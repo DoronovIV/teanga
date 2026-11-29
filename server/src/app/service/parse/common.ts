@@ -1,4 +1,8 @@
-export function transformStringTo(prop: string[]): string {
+export function transformStringTo(prop?: string[]): string {
+    if (!prop) {
+        return JSON.stringify([]);
+    }
+
     return JSON.stringify(prop);
 }
 
@@ -6,7 +10,11 @@ export function transformStringFrom(prop: string): string[] {
     return JSON.parse(prop);
 }
 
-export function transformBooleanTo(prop: boolean): number {
+export function transformBooleanTo(prop?: boolean): number {
+    if (!prop) {
+        return 0;
+    }
+
     return +prop;
 }
 

@@ -45,7 +45,7 @@ function removeTestSentences(): void {
     const sentences = getAll() ?? [];
 
     sentences.forEach((sentence) => {
-        if (sentence.value.startsWith(config.reusableTestDataPrefix)) {
+        if (sentence.form.startsWith(config.reusableTestDataPrefix)) {
             return;
         }
 
