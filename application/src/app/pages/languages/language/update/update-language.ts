@@ -19,7 +19,9 @@ export class UpdateLanguagePage {
         set_3: '',
         scope: '',
         type: '',
-        endonyms: [''],
+        endonyms: [],
+        other_names: [],
+        notes: [],
     });
 
     private readonly _languageStore = inject(LanguageStore);
