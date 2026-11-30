@@ -1,13 +1,13 @@
 <form class="language-form">
-    <input type="text" [formField]="languageForm.iso_name" placeholder="iso_name" />
-    <input type="text" [formField]="languageForm.set_1" placeholder="set_1" />
-    <input type="text" [formField]="languageForm.set_2" placeholder="set_2" />
-    <input type="text" [formField]="languageForm.set_3" placeholder="set_3" />
-    <input type="text" [formField]="languageForm.scope" placeholder="scope" />
-    <input type="text" [formField]="languageForm.type" placeholder="type" />
-    <input type="text" [formField]="languageForm.endonyms[0]" placeholder="endonyms" />
-    <input type="text" placeholder="other names" disabled="true" />
-    <input type="text" placeholder="notes" disabled="true" />
+    <app-input [formField]="languageForm.iso_name" [placeholder]="'iso_name'"></app-input>
+    <app-input [formField]="languageForm.set_1" [placeholder]="'set_1'"></app-input>
+    <app-input [formField]="languageForm.set_2" [placeholder]="'set_2'"></app-input>
+    <app-input [formField]="languageForm.set_3" [placeholder]="'set_3'"></app-input>
+    <app-input [formField]="languageForm.scope" [placeholder]="'scope'"></app-input>
+    <app-input [formField]="languageForm.type" [placeholder]="'type'"></app-input>
+    <app-input [formField]="languageForm.endonyms[0]" [placeholder]="'endonyms'"></app-input>
+    <app-input [placeholder]="'other names'" [disabled]="true"></app-input>
+    <app-input [placeholder]="'notes'" [disabled]="true"></app-input>
     <button
         type="button"
         [disabled]="languageForm().invalid() || !languageForm().dirty()"

@@ -1,0 +1,33 @@
+@import 'mixins.scss';
+
+.app-input {
+    &--disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    &__placeholder {
+        position: absolute;
+        margin: 8px 0px 0px 8px;
+        user-select: none;
+
+        opacity: 0.5;
+    }
+
+    &__input {
+        width: 15%;
+        height: 30px;
+
+        font-size: 1em;
+
+        padding: 4px 8px;
+
+        background-color: var(--bg-color);
+        color: var(--text-color);
+
+        border: 1px solid var(--text-color);
+        border-radius: 8px;
+
+        @include theme-transition;
+    }
+}

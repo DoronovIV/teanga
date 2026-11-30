@@ -1,0 +1,12 @@
+<div class="app-input" [class.app-input--disabled]="disabled()">
+    @if (!value().length) {
+    <p class="app-input__placeholder">{{ placeholder() }}</p>
+    }
+    <input
+        class="app-input__input"
+        type="text"
+        [value]="value()"
+        [disabled]="disabled()"
+        (input)="onInput($event)"
+    />
+</div>

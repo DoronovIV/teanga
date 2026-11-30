@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, linkedSignal, output } from '@angular/core';
 import { form, FormField, minLength, pattern, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
+import { Input } from '@controls/input/input';
 import { LanguageModel } from '@model/language';
 
 const minNameLength = 5;
@@ -9,7 +10,7 @@ const minNameLength = 5;
     selector: 'app-language-form',
     templateUrl: './language.html',
     styleUrl: './language.scss',
-    imports: [FormField, RouterLink],
+    imports: [FormField, RouterLink, Input],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageForm {
