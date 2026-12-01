@@ -1,0 +1,46 @@
+@import 'mixins.scss';
+
+.app-array-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &--disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__control,
+    &__add {
+        max-width: 15%;
+
+        padding: 4px 8px;
+
+        font-size: 1em;
+
+        background-color: var(--bg-color);
+        color: var(--text-color);
+
+        border: 1px solid var(--text-color);
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        @include theme-transition;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    &__empty {
+        margin: 0;
+        opacity: 0.5;
+    }
+}

@@ -5,7 +5,10 @@
     <app-input [formField]="languageForm.set_3" [placeholder]="'set_3'"></app-input>
     <app-input [formField]="languageForm.scope" [placeholder]="'scope'"></app-input>
     <app-input [formField]="languageForm.type" [placeholder]="'type'"></app-input>
-    <app-input [formField]="languageForm.endonyms[0]" [placeholder]="'endonyms'"></app-input>
+    <app-array-input
+        [formField]="languageForm.endonyms"
+        [placeholder]="'endonyms'"
+    ></app-array-input>
     <app-input [placeholder]="'other names'" [disabled]="true"></app-input>
     <app-input [placeholder]="'notes'" [disabled]="true"></app-input>
     <button

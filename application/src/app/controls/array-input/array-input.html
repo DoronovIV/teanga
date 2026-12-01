@@ -1,0 +1,27 @@
+<div class="app-array-input" [class.app-array-input--disabled]="disabled()">
+    @for (item of value(); track $index) {
+    <div class="app-array-input__row">
+        <app-input
+            [value]="item"
+            (valueChange)="updateItem($index, $event)"
+            [placeholder]="placeholder()"
+            [disabled]="disabled()"
+        />
+        <button
+            type="button"
+            class="app-array-input__control"
+            [disabled]="disabled()"
+            [attr.aria-label]="'Remove item ' + ($index + 1)"
+            (click)="removeItem($index)"
+        >
+            {{ removeLabel() }}
+        </button>
+    </div>
+    } @empty {
+    <p class="app-array-input__empty">No values yet.</p>
+    }
+
+    <button type="button" class="app-array-input__add" [disabled]="disabled()" (click)="addItem()">
+        {{ addLabel() }}
+    </button>
+</div>
