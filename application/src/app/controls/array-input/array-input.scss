@@ -5,9 +5,15 @@ app-input {
 }
 
 .app-array-input {
+    @include theme-transition;
+
     display: flex;
     flex-direction: column;
     gap: 8px;
+
+    border: 1px solid var(--text-color--secondary);
+    border-radius: 8px;
+    padding: 6px;
 
     &--disabled {
         opacity: 0.5;
