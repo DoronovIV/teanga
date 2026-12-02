@@ -1,5 +1,9 @@
 @import 'mixins.scss';
 
+app-input {
+    width: 100%;
+}
+
 .app-array-input {
     display: flex;
     flex-direction: column;
@@ -18,11 +22,11 @@
 
     &__control,
     &__add {
-        max-width: 15%;
+        @include theme-transition;
+
+        height: stretch;
 
         padding: 4px 8px;
-
-        font-size: 1em;
 
         background-color: var(--bg-color);
         color: var(--text-color);
@@ -31,8 +35,6 @@
         border-radius: 8px;
 
         cursor: pointer;
-
-        @include theme-transition;
 
         &:disabled {
             cursor: default;
