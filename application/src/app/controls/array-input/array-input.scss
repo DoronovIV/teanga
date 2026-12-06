@@ -15,6 +15,13 @@ app-input {
     border-radius: 8px;
     padding: 6px;
 
+    &__label {
+        padding-left: 2px;
+
+        font-size: 0.65em;
+        color: var(--text-color--secondary);
+    }
+
     &--disabled {
         opacity: 0.5;
         pointer-events: none;

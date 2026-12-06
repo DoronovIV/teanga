@@ -1,4 +1,5 @@
 <div class="app-array-input" [class.app-array-input--disabled]="disabled()">
+    <legend class="app-array-input__label">{{ placeholder() }}</legend>
     @for (item of value(); track $index) {
     <div class="app-array-input__row">
         <app-input
@@ -6,6 +7,7 @@
             (valueChange)="updateItem($index, $event)"
             [placeholder]="placeholder()"
             [disabled]="disabled()"
+            [withLabel]="false"
         />
         <button
             type="button"

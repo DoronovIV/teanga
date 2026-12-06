@@ -17,22 +17,28 @@ export class ArrayInput implements FormValueControl<string[]> {
     public removeLabel = input('×');
 
     public addItem(): void {
-        this.value.update((items) => [...items, '']);
+        this.value.update((items) => {
+            return [...items, ''];
+        });
     }
 
     public removeItem(index: number): void {
-        this.value.update((items) => items.filter((_, itemIndex) => itemIndex !== index));
+        this.value.update((items) => {
+            return items.filter((_, itemIndex) => {
+                return itemIndex !== index;
+            });
+        });
     }
 
     public updateItem(index: number, item: string): void {
-        this.value.update((items) =>
-            items.map((current, itemIndex) => {
+        this.value.update((items) => {
+            return items.map((current, itemIndex) => {
                 if (itemIndex === index) {
                     return item;
                 }
 
                 return current;
-            }),
-        );
+            });
+        });
     }
 }

@@ -8,6 +8,13 @@
         pointer-events: none;
     }
 
+    &__label {
+        padding-bottom: 4px;
+
+        font-size: 0.65em;
+        color: var(--text-color--secondary);
+    }
+
     &__placeholder {
         position: absolute;
         margin: 8px 0px 0px 8px;

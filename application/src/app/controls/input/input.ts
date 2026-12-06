@@ -11,6 +11,8 @@ export class Input implements FormValueControl<string> {
     public value = model('');
     public placeholder = input('');
     public disabled = input(false);
+    public withLabel = input(true);
+    public required = input(false);
 
     public onInput(event: Event): void {
         const inputElement = event.target as HTMLInputElement;

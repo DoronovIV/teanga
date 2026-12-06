@@ -9,8 +9,13 @@
         [formField]="languageForm.endonyms"
         [placeholder]="'endonyms'"
     ></app-array-input>
-    <app-input [placeholder]="'other names'" [disabled]="true"></app-input>
-    <app-input [placeholder]="'notes'" [disabled]="true"></app-input>
+    <app-array-input
+        [formField]="languageForm.other_names"
+        [placeholder]="'other names'"
+    ></app-array-input>
+
+    <app-array-input [formField]="languageForm.notes" [placeholder]="'notes'"></app-array-input>
+
     <button
         type="button"
         [disabled]="languageForm().invalid() || !languageForm().dirty()"
