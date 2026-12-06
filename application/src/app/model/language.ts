@@ -7,6 +7,6 @@ export type LanguageModel = {
     scope: string;
     type: string;
     endonyms: string[];
-    other_names?: string[] | null;
-    notes?: string[] | null;
+    other_names: string[];
+    notes: string[];
 };

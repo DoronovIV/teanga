@@ -1,0 +1,61 @@
+@import 'mixins.scss';
+
+app-input {
+    width: 100%;
+}
+
+.app-array-input {
+    @include theme-transition;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    border: 1px solid var(--text-color--secondary);
+    border-radius: 8px;
+    padding: 6px;
+
+    &__label {
+        padding-left: 2px;
+
+        font-size: 0.65em;
+        color: var(--text-color--secondary);
+    }
+
+    &--disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__control,
+    &__add {
+        @include theme-transition;
+
+        height: stretch;
+
+        padding: 4px 8px;
+
+        background-color: var(--bg-color);
+        color: var(--text-color);
+
+        border: 1px solid var(--text-color);
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    &__empty {
+        margin: 0;
+        opacity: 0.5;
+    }
+}

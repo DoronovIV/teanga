@@ -19,7 +19,9 @@ export class CreateLanguagePage {
         set_3: '',
         scope: '',
         type: '',
-        endonyms: [''],
+        endonyms: [],
+        other_names: [],
+        notes: [],
     });
 
     public languageForm = form(this.languageModel);

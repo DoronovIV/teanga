@@ -16,6 +16,7 @@
         "module": "preserve",
         "noUnusedLocals": true,
         "paths": {
+            "@controls/*": ["./src/app/controls/*"],
             "@model/*": ["./src/app/model/*"],
             "@pages/*": ["./src/app/pages/*"],
             "@api/*": ["./src/app/api/*"],

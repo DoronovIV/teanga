@@ -12,13 +12,15 @@ import { WordStore } from '@store/word/word-store';
 })
 export class CreateWordPage implements OnInit {
     public wordModel = signal<WordModel>({
+        language_id: 0,
         created_at: '',
-        value: '',
+        forms: [],
         translations: [],
         definitions: [],
         classes: [],
         is_formal: false,
-        infinitive: '',
+        wasted: false,
+        lemmas: [],
         synonyms: [],
         antonyms: [],
     });
@@ -38,7 +40,7 @@ export class CreateWordPage implements OnInit {
     private _setLanguageId(): void {
         this.wordModel.update((model) => ({
             ...model,
-            language_id: this._language()?.id,
+            language_id: this._language()?.id ?? 0,
         }));
     }
 }

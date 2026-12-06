@@ -6,6 +6,7 @@ import { signalStore, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { catchError, of, pipe, switchMap, tap } from 'rxjs';
 
+import { WordStore } from '@store/word/word-store';
 import { LanguageStateModel } from './state-model';
 
 const initialState: LanguageStateModel = {
@@ -20,9 +21,11 @@ export const LanguageStore = signalStore(
 
     withState(initialState),
 
-    withMethods((store, languageAPI = inject(LanguageAPI)) => ({
+    withMethods((store, languageAPI = inject(LanguageAPI), wordStore = inject(WordStore)) => ({
         selectLanguage(language: LanguageModel | null) {
             updateState(store, '[Language] Select Language', { language });
+
+            wordStore.getWords(language?.id);
         },
 
         createLanguage: rxMethod<LanguageModel>(
@@ -88,6 +91,8 @@ export const LanguageStore = signalStore(
                             updateState(store, '[Language] Delete Language', {
                                 languages,
                             });
+
+                            wordStore.reset();
                         }),
                     );
                 }),

@@ -1,10 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LanguageAPI } from '@api/language-api';
-import { WordModel } from '@model/word';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { LanguageStore } from '@store/language/language-store';
-import { tap } from 'rxjs';
+import { WordStore } from '@store/word/word-store';
 
 @UntilDestroy()
 @Component({
@@ -14,30 +12,7 @@ import { tap } from 'rxjs';
     imports: [RouterLink],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WordsPage implements OnInit {
+export class WordsPage {
     public language = inject(LanguageStore).language;
-    public words = signal<WordModel[]>([]);
-    private readonly _languageApi = inject(LanguageAPI);
-
-    public ngOnInit(): void {
-        this._getWords();
-    }
-
-    private _getWords(): void {
-        const language = this.language();
-
-        if (!language?.id) {
-            return;
-        }
-
-        this._languageApi
-            .getWords$(language.id)
-            .pipe(
-                tap((words) => {
-                    this.words.set(words);
-                }),
-                untilDestroyed(this),
-            )
-            .subscribe();
-    }
+    public words = inject(WordStore).words;
 }

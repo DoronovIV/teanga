@@ -2,10 +2,11 @@ import { updateState, withDevtools } from '@angular-architects/ngrx-toolkit';
 import { signalStore, withMethods, withState } from '@ngrx/signals';
 
 import { inject } from '@angular/core';
+import { LanguageAPI } from '@api/language-api';
 import { WordAPI } from '@api/word-api';
 import { WordModel } from '@model/word';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap, tap } from 'rxjs';
+import { EMPTY, pipe, switchMap, tap } from 'rxjs';
 import { WordStateModel } from './state-model';
 
 const initialState: WordStateModel = {
@@ -20,7 +21,27 @@ export const WordStore = signalStore(
 
     withState(initialState),
 
-    withMethods((store, wordAPI = inject(WordAPI)) => ({
+    withMethods((store, wordAPI = inject(WordAPI), languageAPI = inject(LanguageAPI)) => ({
+        reset() {
+            updateState(store, '[Word] Clear Words', { words: [], word: null });
+        },
+
+        getWords: rxMethod<string | number | undefined>(
+            pipe(
+                switchMap((languageId) => {
+                    if (!languageId) {
+                        return EMPTY;
+                    }
+
+                    return languageAPI.getWords$(+languageId).pipe(
+                        tap((words) => {
+                            updateState(store, '[Word] Get Words', { words });
+                        }),
+                    );
+                }),
+            ),
+        ),
+
         createWord: rxMethod<WordModel>(
             pipe(
                 switchMap((word) => {
