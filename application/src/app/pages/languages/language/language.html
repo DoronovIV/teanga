@@ -1,12 +1,53 @@
 <div class="language">
-    <div>{{ language()?.iso_name }}</div>
-    <div>{{ language()?.set_1 }}</div>
-    <div>{{ language()?.set_2 }}</div>
-    <div>{{ language()?.set_3 }}</div>
-    <div>{{ language()?.scope }}</div>
-    <div>{{ language()?.type }}</div>
-    <!-- @todo Figure out how to implement arrays -->
-    <!-- <div>{{ language()?.endonyms }}</div> -->
-    <!-- <div>{{ language()?.other_names}}</div> -->
-    <!-- <div>{{ language()?.notes}}</div> -->
+    <div class="language__field">
+        <div class="field-label">iso_name</div>
+        {{ language()?.iso_name }}
+    </div>
+    <div class="language__field">
+        <div class="field-label">set_1</div>
+        {{ language()?.set_1 }}
+    </div>
+    <div class="language__field">
+        <div class="field-label">set_2</div>
+        {{ language()?.set_2 }}
+    </div>
+    <div class="language__field">
+        <div class="field-label">set_3</div>
+        {{ language()?.set_3 }}
+    </div>
+    <div class="language__field">
+        <div class="field-label">scope</div>
+        {{ language()?.scope }}
+    </div>
+    <div class="language__field">
+        <div class="field-label">type</div>
+        {{ language()?.type }}
+    </div>
+
+    <div class="language__array">
+        <div class="field-label">endonyms</div>
+        <div class="array">
+            @for (endonym of language()?.endonyms; track $index) {
+            <div>{{ endonym }}</div>
+            }
+        </div>
+    </div>
+
+    <div class="language__array">
+        <div class="field-label">other_names</div>
+        <div class="array">
+            @for (other_name of language()?.other_names; track $index) {
+            <div>{{ other_name }}</div>
+            }
+        </div>
+    </div>
+
+    <div class="language__array">
+        <div class="field-label">notes</div>
+        <div class="array">
+            @for (note of language()?.notes; track $index) {
+            <div>{{ note }}</div>
+            }
+        </div>
+    </div>
 </div>

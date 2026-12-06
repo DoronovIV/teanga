@@ -1,7 +1,7 @@
-@import 'mixins.scss';
+@use 'mixins.scss';
 
 .icon {
-    @include theme-transition;
+    @include mixins.theme-transition;
 
     width: 100%;
     height: 100%;
