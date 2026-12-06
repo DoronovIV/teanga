@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { Input } from '@controls/input/input';
+import { Input } from '../input/input';
 
 @Component({
     selector: 'app-array-input',

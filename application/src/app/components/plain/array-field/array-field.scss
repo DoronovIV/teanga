@@ -1,0 +1,17 @@
+.field-array {
+    margin-top: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__label {
+        font-size: 0.85em;
+        color: var(--text-color--secondary);
+    }
+
+    &__list {
+        display: flex;
+        gap: 10px;
+    }
+}

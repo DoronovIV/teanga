@@ -1,4 +1,4 @@
-@import 'mixins.scss';
+@use 'mixins.scss';
 
 .sidebar {
     width: 100%;
@@ -42,7 +42,7 @@
 }
 
 .sidebar-button {
-    @include theme-transition;
+    @include mixins.theme-transition;
 
     width: fit-content;
     padding: 4px;

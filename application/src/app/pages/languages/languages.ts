@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { PenIcon } from '@icons/pen/pen';
-import { TrashBinIcon } from '@icons/trash-bin/trash-bin';
+import { PenIcon } from '@components/icons/pen/pen';
+import { TrashBinIcon } from '@components/icons/trash-bin/trash-bin';
 import { LanguageModel } from '@model/language';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { LanguageStore } from '@store/language/language-store';

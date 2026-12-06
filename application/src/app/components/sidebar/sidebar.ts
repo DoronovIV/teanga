@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ThemeIcon } from '@icons/theme/theme';
 import { AppStore } from '@store/app-store';
 import { LanguageStore } from '@store/language/language-store';
+import { ThemeIcon } from '../icons/theme/theme';
 
 @Component({
     selector: 'app-sidebar',
