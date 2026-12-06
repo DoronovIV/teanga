@@ -24,30 +24,11 @@
         {{ language()?.type }}
     </div>
 
-    <div class="language__array">
-        <div class="field-label">endonyms</div>
-        <div class="array">
-            @for (endonym of language()?.endonyms; track $index) {
-            <div>{{ endonym }}</div>
-            }
-        </div>
-    </div>
-
-    <div class="language__array">
-        <div class="field-label">other_names</div>
-        <div class="array">
-            @for (other_name of language()?.other_names; track $index) {
-            <div>{{ other_name }}</div>
-            }
-        </div>
-    </div>
-
-    <div class="language__array">
-        <div class="field-label">notes</div>
-        <div class="array">
-            @for (note of language()?.notes; track $index) {
-            <div>{{ note }}</div>
-            }
-        </div>
-    </div>
+    @if (language()?.endonyms?.length) {
+    <app-array-field [values]="language()?.endonyms" [label]="'endonyms'"></app-array-field>
+    } @if (language()?.other_names?.length) {
+    <app-array-field [values]="language()?.other_names" [label]="'other_names'"></app-array-field>
+    } @if (language()?.notes?.length) {
+    <app-array-field [values]="language()?.notes" [label]="'notes'"></app-array-field>
+    }
 </div>

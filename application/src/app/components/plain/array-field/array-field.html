@@ -1,0 +1,8 @@
+<div class="field-array">
+    <div class="field-array__label">{{ label() }}</div>
+    <div class="field-array__list">
+        @for (element of values(); track $index) {
+        <div>{{ element }}</div>
+        }
+    </div>
+</div>

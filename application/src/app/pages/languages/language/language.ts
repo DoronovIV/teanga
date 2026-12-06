@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@angular/core';
+import { ArrayField } from '@components/plain/array-field/array-field';
 import { AppStore } from '@store/app-store';
 import { LanguageStore } from '@store/language/language-store';
 
@@ -6,6 +7,7 @@ import { LanguageStore } from '@store/language/language-store';
     selector: 'app-language-page',
     templateUrl: './language.html',
     styleUrl: './language.scss',
+    imports: [ArrayField],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguagePage implements OnInit {
