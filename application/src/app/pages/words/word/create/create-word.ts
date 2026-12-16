@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { form } from '@angular/forms/signals';
+import { WordForm } from '@components/forms/word/word';
 import { WordModel } from '@model/word';
 import { LanguageStore } from '@store/language/language-store';
 import { WordStore } from '@store/word/word-store';
@@ -8,6 +9,7 @@ import { WordStore } from '@store/word/word-store';
     selector: 'app-create-word-page',
     templateUrl: './create-word.html',
     styleUrl: './create-word.scss',
+    imports: [WordForm],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateWordPage implements OnInit {

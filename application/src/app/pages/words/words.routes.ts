@@ -6,10 +6,6 @@ export const WordsRoutes: Routes = [
         loadComponent: () => import('./words').then((module) => module.WordsPage),
     },
     {
-        path: ':id',
-        loadComponent: () => import('./word/word').then((module) => module.WordPage),
-    },
-    {
         path: 'create',
         loadComponent: () =>
             import('./word/create/create-word').then((module) => module.CreateWordPage),
@@ -18,5 +14,9 @@ export const WordsRoutes: Routes = [
         path: 'update/:id',
         loadComponent: () =>
             import('./word/update/update-word').then((module) => module.UpdateWordPage),
+    },
+    {
+        path: ':id',
+        loadComponent: () => import('./word/word').then((module) => module.WordPage),
     },
 ];

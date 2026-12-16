@@ -5,7 +5,6 @@ export const LanguageRoutes: Routes = [
         path: '',
         loadComponent: () => import('./languages').then((module) => module.LanguagesPage),
     },
-
     {
         path: 'create',
         loadComponent: () =>

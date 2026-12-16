@@ -1,4 +1,31 @@
 <form class="word-form">
-    <input type="text" [formField]="wordForm.forms[0]" placeholder="value" />
-    <!-- @todo figure translations list -->
+    <app-array-input [formField]="wordForm.forms" [placeholder]="'forms'"></app-array-input>
+    <app-array-input
+        [formField]="wordForm.translations!"
+        [placeholder]="'translations'"
+    ></app-array-input>
+    <app-array-input
+        [formField]="wordForm.definitions!"
+        [placeholder]="'definitions'"
+    ></app-array-input>
+    <app-array-input [formField]="wordForm.classes!" [placeholder]="'classes'"></app-array-input>
+    <!-- @todo make a checkbox for formality -->
+    <app-array-input [formField]="wordForm.lemmas!" [placeholder]="'lemmas'"></app-array-input>
+    <app-array-input [formField]="wordForm.synonyms!" [placeholder]="'synonyms'"></app-array-input>
+    <app-array-input [formField]="wordForm.antonyms!" [placeholder]="'antonyms'"></app-array-input>
+
+    <button
+        type="button"
+        [disabled]="wordForm().invalid() || !wordForm().dirty()"
+        (click)="onSubmit()"
+        routerLink="/words"
+    >
+        {{ buttonLabel() }}
+    </button>
 </form>
+
+<div class="error-section">
+    @for (error of wordForm().errorSummary(); track $index) {
+    <div class="error-section__error">{{ error.message }}</div>
+    }
+</div>

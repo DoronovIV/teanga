@@ -4,7 +4,7 @@ import { LanguageAPI } from '@api/language-api';
 import { LanguageModel } from '@model/language';
 import { signalStore, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { catchError, of, pipe, switchMap, tap } from 'rxjs';
+import { catchError, filter, mergeAll, of, pipe, switchMap, tap } from 'rxjs';
 
 import { WordStore } from '@store/word/word-store';
 import { LanguageStateModel } from './state-model';
@@ -110,6 +110,18 @@ export const LanguageStore = signalStore(
                         }),
                     );
                 }),
+
+                /** for @test purposes, remove later */
+                mergeAll(),
+                filter((language) => {
+                    return language.iso_name === 'English';
+                }),
+                tap((language) => {
+                    updateState(store, '[Language] Select Language', { language });
+
+                    wordStore.getWords(language?.id);
+                }),
+
                 catchError((error) => {
                     return of(error);
                 }),

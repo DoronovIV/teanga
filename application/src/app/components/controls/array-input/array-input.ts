@@ -9,8 +9,8 @@ import { Input } from '../input/input';
     imports: [Input],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ArrayInput implements FormValueControl<string[]> {
-    public value = model<string[]>([]);
+export class ArrayInput implements FormValueControl<string[] | null> {
+    public value = model<string[] | null>(null);
     public placeholder = input('');
     public disabled = input(false);
     public addLabel = input('+');
@@ -18,13 +18,17 @@ export class ArrayInput implements FormValueControl<string[]> {
 
     public addItem(): void {
         this.value.update((items) => {
-            return [...items, ''];
+            return [...(items ?? []), ''];
         });
     }
 
     public removeItem(index: number): void {
         this.value.update((items) => {
-            return items.filter((_, itemIndex) => {
+            if (!items?.length) {
+                return null;
+            }
+
+            return items?.filter((_, itemIndex) => {
                 return itemIndex !== index;
             });
         });
@@ -32,7 +36,11 @@ export class ArrayInput implements FormValueControl<string[]> {
 
     public updateItem(index: number, item: string): void {
         this.value.update((items) => {
-            return items.map((current, itemIndex) => {
+            if (!items?.length) {
+                return null;
+            }
+
+            return items?.map((current, itemIndex) => {
                 if (itemIndex === index) {
                     return item;
                 }
