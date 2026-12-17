@@ -17,17 +17,23 @@
 
     &__placeholder {
         position: absolute;
+        width: 10%;
+
         margin: 8px 0px 0px 8px;
-        user-select: none;
 
         opacity: 0.5;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        user-select: none;
+        pointer-events: none;
     }
 
     &__input {
         @include mixins.theme-transition;
 
         width: 100%;
-        height: 30px;
+        height: 36px;
         padding: 4px 8px;
 
         border: 1px solid var(--text-color);
