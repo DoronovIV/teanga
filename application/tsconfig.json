@@ -17,6 +17,7 @@
         "noUnusedLocals": true,
         "paths": {
             "@components/*": ["./src/app/components/*"],
+            "@guards/*": ["./src/app/guards/*"],
             "@model/*": ["./src/app/model/*"],
             "@pages/*": ["./src/app/pages/*"],
             "@api/*": ["./src/app/api/*"],
