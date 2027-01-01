@@ -1,0 +1,12 @@
+<div class="app-checkbox" [class.app-input--disabled]="disabled()">
+    <input
+        class="app-checkbox__input"
+        [class.app-checkbox__input--checked]="value()"
+        type="checkbox"
+        [value]="value()"
+        [disabled]="disabled()"
+        (input)="onCheck($event)"
+    />
+
+    <div class="app-checkbox__label" (click)="onCheck($event)">{{ label() }}</div>
+</div>

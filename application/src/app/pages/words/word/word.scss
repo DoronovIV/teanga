@@ -1,34 +1,8 @@
-.data {
-    width: 100%;
+.word {
+    width: 20%;
+    min-width: 150px;
 
     display: flex;
     flex-direction: column;
-    gap: 10px;
-
-    justify-content: center;
-}
-
-.property {
-    display: flex;
-    justify-content: space-between;
-
-    max-width: 30%;
-
-    &__value {
-        position: relative;
-        left: 20%;
-        top: 0;
-    }
-}
-
-.chip {
-    width: fit-content;
-
-    padding: 0.5rem;
-    border: none;
-    border-radius: 6px;
-
-    background-color: var(--primary-color);
-
-    user-select: none;
+    gap: 20px;
 }

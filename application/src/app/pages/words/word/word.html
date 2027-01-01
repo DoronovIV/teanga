@@ -1,53 +1,21 @@
-@let word = word$ | async; @if (word) {
-<div class="data">
-    <div class="property">
-        <div class="property__label">Forms</div>
-        <div class="property__value">{{ word.forms[0] | defaultValue }}</div>
-    </div>
-
-    <div class="property">
-        <div class="property__label">Translations</div>
-        <div class="property__value">
-            <ng-container *ngTemplateOutlet="translations"></ng-container>
-        </div>
-    </div>
-
-    <div class="property">
-        <div class="property__label">Definitions</div>
-        <div class="property__value">
-            <ng-container *ngTemplateOutlet="definitions"></ng-container>
-        </div>
-    </div>
-
-    <div class="property">
-        <div class="property__label">Classes</div>
-        <div class="property__value">
-            <ng-container *ngTemplateOutlet="classes"></ng-container>
-        </div>
-    </div>
+<div class="word">
+    @if (word()?.forms?.length) {
+    <app-array-field [values]="word()?.forms" [label]="'forms'"></app-array-field>
+    } @if (word()?.translations?.length) {
+    <app-array-field [values]="word()?.translations" [label]="'translations'"></app-array-field>
+    } @if (word()?.definitions?.length) {
+    <app-array-field [values]="word()?.definitions" [label]="'definitions'"></app-array-field>
+    } @if (word()?.classes?.length) {
+    <p>{{ word()?.classes }}</p>
+    <app-array-field [values]="word()?.classes" [label]="'classes'"></app-array-field>
+    }
+    <!-- @todo add is_formal field -->
+    <!-- @todo add wasted field -->
+    @if (word()?.lemmas?.length) {
+    <app-array-field [values]="word()?.lemmas" [label]="'lemmas'"></app-array-field>
+    } @if (word()?.synonyms?.length) {
+    <app-array-field [values]="word()?.synonyms" [label]="'synonyms'"></app-array-field>
+    } @if (word()?.antonyms?.length) {
+    <app-array-field [values]="word()?.antonyms" [label]="'antonyms'"></app-array-field>
+    }
 </div>
-}
-
-<ng-template #translations>
-    @for (item of word?.translations; track $index) {
-    <div class="chip">{{ item }}</div>
-    } @empty {
-    <div>{{ word?.translations | defaultValue}}</div>
-    }
-</ng-template>
-
-<ng-template #definitions>
-    @for (item of word?.definitions; track $index) {
-    <div class="chip">{{ item }}</div>
-    } @empty {
-    <div>{{ word?.definitions | defaultValue}}</div>
-    }
-</ng-template>
-
-<ng-template #classes>
-    @for (item of word?.classes; track $index) {
-    <div class="chip">{{ item }}</div>
-    } @empty {
-    <div>{{ word?.classes | defaultValue}}</div>
-    }
-</ng-template>

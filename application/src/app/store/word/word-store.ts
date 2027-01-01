@@ -26,6 +26,14 @@ export const WordStore = signalStore(
             updateState(store, '[Word] Clear Words', { words: [], word: null });
         },
 
+        selectWord(word: WordModel | null) {
+            updateState(store, '[Word] Select Word', { word });
+        },
+
+        deselectWord() {
+            updateState(store, '[Word] Deselect Word', { word: null });
+        },
+
         getWords: rxMethod<string | number | undefined>(
             pipe(
                 switchMap((languageId) => {

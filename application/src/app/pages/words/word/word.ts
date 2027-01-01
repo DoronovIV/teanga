@@ -1,32 +1,27 @@
-import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { WordAPI } from '@api/word-api';
-import { WordModel } from '@model/word';
+import { ChangeDetectionStrategy, Component, inject, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { ArrayField } from '@components/plain/array-field/array-field';
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { DefaultValue } from '@pipes/default-value';
-import { AppStore } from '@store/app-store';
-import { Observable } from 'rxjs';
+import { WordStore } from '@store/word/word-store';
 
 @UntilDestroy()
 @Component({
     selector: 'app-word-page',
     templateUrl: './word.html',
     styleUrl: './word.scss',
-    imports: [AsyncPipe, DefaultValue, NgTemplateOutlet],
+    imports: [ArrayField],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WordPage {
-    public word$: Observable<WordModel> | null = null;
-    private readonly _wordAPI = inject(WordAPI);
-    private readonly _wordId = inject(AppStore).objectId;
-    private readonly _destroyRef = inject(DestroyRef);
+export class WordPage implements OnDestroy {
+    public word = inject(WordStore).word;
+    private _router = inject(Router);
+    private _wordStore = inject(WordStore);
 
-    constructor() {
-        effect(() => {
-            this.word$ = this._wordAPI
-                .getById$(this._wordId())
-                .pipe(takeUntilDestroyed(this._destroyRef));
-        });
+    public ngOnDestroy(): void {
+        const nextUrl = this._router.currentNavigation()?.extractedUrl.toString() ?? '';
+
+        if (!/^\/words\/\d+/.test(nextUrl)) {
+            this._wordStore.deselectWord();
+        }
     }
 }

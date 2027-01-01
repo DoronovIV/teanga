@@ -8,7 +8,6 @@ import { WordStore } from '@store/word/word-store';
 @Component({
     selector: 'app-create-word-page',
     templateUrl: './create-word.html',
-    styleUrl: './create-word.scss',
     imports: [WordForm],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

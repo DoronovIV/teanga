@@ -9,7 +9,7 @@
         [placeholder]="'definitions'"
     ></app-array-input>
     <app-array-input [formField]="wordForm.classes!" [placeholder]="'classes'"></app-array-input>
-    <!-- @todo make a checkbox for formality -->
+    <app-checkbox [formField]="wordForm.is_formal!" [label]="'is formal'"></app-checkbox>
     <app-array-input [formField]="wordForm.lemmas!" [placeholder]="'lemmas'"></app-array-input>
     <app-array-input [formField]="wordForm.synonyms!" [placeholder]="'synonyms'"></app-array-input>
     <app-array-input [formField]="wordForm.antonyms!" [placeholder]="'antonyms'"></app-array-input>

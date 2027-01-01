@@ -1,0 +1,33 @@
+@use 'mixins.scss';
+
+.app-checkbox {
+    @include mixins.theme-transition;
+
+    display: flex;
+    gap: 10px;
+
+    &__input {
+        appearance: none;
+        margin: 0;
+
+        width: 18px;
+        height: 18px;
+
+        border: 1px solid var(--text-color);
+        border-radius: 5px;
+
+        background-color: var(--background-color);
+        transition: background-color 0.4s ease-in-out;
+
+        &--checked {
+            background-color: #0d98ba;
+        }
+    }
+
+    &__label {
+        font-size: 0.85em;
+        color: var(--text-color--secondary);
+
+        user-select: none;
+    }
+}
